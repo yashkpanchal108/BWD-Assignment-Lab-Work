@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            margin: 30px auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+        }
+
+        #message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <form onsubmit="return validateForm()">
+
+        <h2>Student Registration</h2>
+
+        <input type="text" id="name"
+               placeholder="Enter Name">
+
+        <input type="email" id="email"
+               placeholder="Enter Email">
+
+        <input type="password" id="password"
+               placeholder="Enter Password">
+
+        <input type="number" id="age"
+               placeholder="Enter Age">
+
+        Gender:
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+
+        <p id="message"></p>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <script>
+        function validateForm() {
+
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var age = document.getElementById("age").value;
+
+            var gender =
+                document.querySelector('input[name="gender"]:checked');
+
+            if (name.trim() === "") {
+                showError("Please enter your name.");
+                return false;
+            }
+
+            if (email === "") {
+                showError("Please enter your email.");
+                return false;
+            }
+
+            if (password.length < 6) {
+                showError("Password must contain at least 6 characters.");
+                return false;
+            }
+
+            if (age === "" || Number(age) <= 0) {
+                showError("Please enter a valid age.");
+                return false;
+            }
+
+            if (!gender) {
+                showError("Please select your gender.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+
+            return false;
+        }
+
+        function showError(message) {
+            document.getElementById("message").innerHTML =
+                message;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result</title>
+</head>
+<body>
+
+    <h1>Student Result Calculator</h1>
+
+    <script>
+        function calculateResult() {
+
+            var m1 = Number(prompt("Enter HTML marks:"));
+            var m2 = Number(prompt("Enter CSS marks:"));
+            var m3 = Number(prompt("Enter JavaScript marks:"));
+
+            var total = m1 + m2 + m3;
+            var percentage = total / 3;
+
+            var grade;
+
+            if (m1 > 100 || m2 > 100 || m3 > 100 ||
+                m1 < 0 || m2 < 0 || m3 < 0) {
+                alert("Please enter marks between 0 and 100.");
+                return;
+            }
+
+            if (percentage >= 90) {
+                grade = "A+";
+            } else if (percentage >= 80) {
+                grade = "A";
+            } else if (percentage >= 70) {
+                grade = "B";
+            } else if (percentage >= 60) {
+                grade = "C";
+            } else if (percentage >= 40) {
+                grade = "D";
+            } else {
+                grade = "Fail";
+            }
+
+            document.getElementById("result").innerHTML =
+                "Total Marks: " + total +
+                "<br>Percentage: " + percentage.toFixed(2) +
+                "%<br>Grade: " + grade;
+        }
+    </script>
+
+    <button onclick="calculateResult()">
+        Calculate Result
+    </button>
+
+    <h2 id="result"></h2>
+
+</body>
+</html>

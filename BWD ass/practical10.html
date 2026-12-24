@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Location</title>
+</head>
+<body>
+    <h1>College Information</h1>
+
+    <h2>Find Your Location</h2>
+
+    <button onclick="getLocation()">
+        Show My Location
+    </button>
+
+    <p id="result"></p>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        document.getElementById("result").innerHTML =
+                        "Latitude: " + position.coords.latitude +
+                        "<br>Longitude: " + position.coords.longitude;
+                    },
+                    function() {
+                        document.getElementById("result").innerHTML =
+                        "Unable to get location.";
+                    }
+                );
+            } else {
+                document.getElementById("result").innerHTML =
+                "Geolocation is not supported.";
+            }
+        }
+    </script>
+
+    <h2>College Map</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Ahmedabad&output=embed"
+        width="500"
+        height="300">
+    </iframe>
+
+    <p>
+        An iframe is used to display another webpage
+        or external content inside the current webpage.
+    </p>
+</body>
+</html>

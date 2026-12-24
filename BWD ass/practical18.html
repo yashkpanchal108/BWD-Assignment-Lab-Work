@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subject Information</title>
+</head>
+<body>
+
+    <h1>BCA Subject Details</h1>
+
+    <select id="subject" onchange="showSubject()">
+        <option value="">Select Subject</option>
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="C">C Programming</option>
+    </select>
+
+    <h2 id="details"></h2>
+
+    <script>
+        var subjects = [
+            {
+                name: "HTML",
+                info: "HTML is used to create webpages."
+            },
+            {
+                name: "CSS",
+                info: "CSS is used to style webpages."
+            },
+            {
+                name: "JavaScript",
+                info: "JavaScript adds interactivity."
+            },
+            {
+                name: "C",
+                info: "C is a programming language."
+            }
+        ];
+
+        function showSubject() {
+
+            var selected =
+                document.getElementById("subject").value;
+
+            var output = "Subject not found.";
+
+            for (var i = 0; i < subjects.length; i++) {
+                if (subjects[i].name === selected) {
+                    output = subjects[i].info;
+                    break;
+                }
+            }
+
+            document.getElementById("details").innerHTML =
+                output;
+        }
+    </script>
+
+</body>
+</html>

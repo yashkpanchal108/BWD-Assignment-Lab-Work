@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canvas and SVG</title>
+</head>
+<body>
+    <h1>HTML5 Canvas Shapes</h1>
+
+    <canvas id="myCanvas"
+            width="500"
+            height="300"
+            style="border:1px solid black;">
+    </canvas>
+
+    <script>
+        var c = document.getElementById("myCanvas");
+        var ctx = c.getContext("2d");
+
+        // Rectangle
+        ctx.fillStyle = "blue";
+        ctx.fillRect(20, 20, 100, 60);
+
+        // Circle
+        ctx.beginPath();
+        ctx.arc(200, 50, 40, 0, 2 * Math.PI);
+        ctx.fillStyle = "red";
+        ctx.fill();
+
+        // Line
+        ctx.beginPath();
+        ctx.moveTo(20, 150);
+        ctx.lineTo(300, 150);
+        ctx.stroke();
+
+        // Text
+        ctx.font = "25px Arial";
+        ctx.fillStyle = "green";
+        ctx.fillText("Welcome to BCA", 20, 220);
+    </script>
+
+    <h2>SVG College Logo</h2>
+
+    <svg width="200" height="150">
+        <circle cx="100" cy="70" r="50"
+                fill="orange" stroke="black"/>
+
+        <text x="100" y="80"
+              font-size="20"
+              text-anchor="middle"
+              fill="black">BCA</text>
+    </svg>
+</body>
+</html>

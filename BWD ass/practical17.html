@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Eligibility</title>
+</head>
+<body>
+
+    <h1>Student Eligibility Checker</h1>
+
+    Age:
+    <input type="number" id="age"><br><br>
+
+    Attendance:
+    <input type="number" id="attendance"><br><br>
+
+    Marks:
+    <input type="number" id="marks"><br><br>
+
+    <button onclick="checkEligibility()">
+        Check Eligibility
+    </button>
+
+    <script>
+        function checkEligibility() {
+
+            var age = Number(document.getElementById("age").value);
+            var attendance = Number(
+                document.getElementById("attendance").value
+            );
+            var marks = Number(
+                document.getElementById("marks").value
+            );
+
+            if (age <= 0 || attendance < 0 ||
+                attendance > 100 || marks < 0 || marks > 100) {
+                alert("Please enter valid details.");
+            }
+            else if (age >= 18 &&
+                     attendance >= 75 &&
+                     marks >= 40) {
+
+                alert("Student is Eligible.");
+            }
+            else {
+                alert("Student is Not Eligible.");
+            }
+        }
+    </script>
+
+</body>
+</html>
